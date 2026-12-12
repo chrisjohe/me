@@ -267,6 +267,37 @@
     height: 500px;
   }
 
+  .lanyard-fallback {
+    container-type: size;
+    grid-template-rows: 22% 6% auto;
+  }
+
+  .lanyard-fallback-band {
+    width: 31px;
+    height: 100%;
+  }
+
+  .lanyard-fallback-clip {
+    width: 36px;
+    height: 20px;
+    margin-top: 0;
+  }
+
+  .lanyard-fallback-clip::after {
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .lanyard-fallback-card {
+    width: min(72%, 60cqh * 1.6 / 2.25);
+    margin-top: 0;
+  }
+
+  .lanyard-fallback-handle {
+    font-size: 9px;
+  }
+
   .contact-chat {
     grid-template-columns: 36px minmax(0, 1fr);
     gap: 10px;
