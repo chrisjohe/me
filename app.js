@@ -687,16 +687,19 @@ function populateContactDetails(content) {
   const link = content.querySelector('[data-email]');
   if (!link || link.hasAttribute('href')) return;
 
+  const email = atob('aGV5LmNqQGljbG91ZC5jb20=');
+  link.href = `mailto:${email}`;
+  if (link.textContent.trim()) link.title = `Send me an email at ${email}`;
+  else link.append(email);
+
   const address = content.querySelector('[data-postal-address]');
+  if (!address) return;
+
   const lines = atob('Q2hyaXN0aWFuIEouIEhlaW56ZXxBZGFsYmVydHN0ci4gNjF8NjA0ODYgRnJhbmtmdXJ0IGFtIE1haW58R2VybWFueQ==').split('|');
   for (const line of lines) {
     if (address.hasChildNodes()) address.append(document.createElement('br'));
     address.append(line);
   }
-
-  const email = atob('aGV5LmNqQGljbG91ZC5jb20=');
-  link.href = `mailto:${email}`;
-  link.append(email);
 }
 
 function showSection(key) {

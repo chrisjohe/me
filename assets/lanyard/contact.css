@@ -255,6 +255,11 @@
   --contact-icon: url("../strava-logo.svg?v=20261108-vector-path");
 }
 
+.contact-icon-email {
+  --contact-icon: url("../mail_40dp_FFFFFF_FILL0_wght400_GRAD0_opsz40.svg");
+  mask-size: 120%;
+}
+
 @media (max-width: 900px) {
   .contact-content {
     max-width: 540px;
