@@ -30,13 +30,29 @@
     <script src="motion.js?v=20261031-inter-newsreader"></script>
     <link rel="preload" href="font/newsreader.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="font/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=20261108-study-link">
+    <link rel="stylesheet" href="styles.css?v=20261212-startup">
     <link rel="stylesheet" href="assets/elsewhere/elsewhere.css?v=20261031-inter-newsreader">
     <link rel="stylesheet" href="assets/lanyard/contact.css?v=20261108-strava-vector">
-    <script src="app.js?v=20261108-timeline-start" defer></script>
+    <script src="app.js?v=20261212-startup" defer></script>
   </head>
   <body>
-    <main aria-label="Digital Portrait">
+    <div class="startup-notice" role="main">
+      <h1>JavaScript required.</h1>
+      <p>This digital portrait uses JavaScript to bring its content to life. Please enable JavaScript and reload the page.</p>
+    </div>
+    <script>
+      {
+        const notice = document.querySelector('.startup-notice');
+        notice.hidden = true;
+        document.addEventListener('DOMContentLoaded', () => {
+          if (!notice.isConnected) return;
+          notice.querySelector('h1').textContent = 'This portrait couldn’t load.';
+          notice.querySelector('p').textContent = 'Please reload the page to try again.';
+          notice.hidden = false;
+        });
+      }
+    </script>
+    <main aria-label="Digital Portrait" hidden inert>
       <div class="cards" role="group" aria-label="Sections">
         <button class="card" data-card="academia" type="button" aria-controls="section-view">
           <span class="card-title">Academia</span>
@@ -806,10 +822,10 @@
 
             <h2>Legal notice</h2>
             <p>Website operator and person responsible for editorial content:</p>
-            <address>Christian J. Heinze<br>Adalbertstr. 61<br>60486 Frankfurt am Main<br>Germany</address>
+            <address data-postal-address></address>
 
             <h2>Contact</h2>
-            <p><a data-email-user="hey.cj" data-email-domain="icloud.com"><img class="link-favicon link-favicon-mono" src="assets/mail_40dp_FFFFFF_FILL0_wght400_GRAD0_opsz40.svg" alt="" width="16" height="16"></a></p>
+            <p><a data-email><img class="link-favicon link-favicon-mono" src="assets/mail_40dp_FFFFFF_FILL0_wght400_GRAD0_opsz40.svg" alt="" width="16" height="16"></a></p>
             <p><a href="https://www.linkedin.com/in/christian-j-heinze/" target="_blank" rel="noopener noreferrer" aria-label="Connect with Christian on LinkedIn (opens in a new tab)"><img class="link-favicon" src="assets/LinkedIn_icon.svg" alt="" width="16" height="16">Connect with Christian on LinkedIn</a></p>
 
             <h2>Independent perspective</h2>
@@ -843,8 +859,8 @@
 
             <h2>Who is responsible</h2>
             <p>I operate this website and am the controller, within the meaning of the General Data Protection Regulation (GDPR), for personal data I process in connection with it, including messages you send me. My contact details are:</p>
-            <address>Christian J. Heinze<br>Adalbertstr. 61<br>60486 Frankfurt am Main<br>Germany</address>
-            <p>Email: <a data-email-user="hey.cj" data-email-domain="icloud.com"></a></p>
+            <address data-postal-address></address>
+            <p>Email: <a data-email></a></p>
 
             <h2>Hosting and technical data</h2>
             <p>This website is hosted on GitHub Pages. GitHub identifies GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States, and GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Netherlands, in its privacy statement.</p>
@@ -906,10 +922,10 @@
       </div>
       <span>© Christian J. Heinze</span>
       <div class="footer-actions" role="group" aria-label="Appearance, animations, and legal information">
-        <button class="footer-menu-toggle" id="footer-menu-toggle" type="button" aria-label="Appearance and animations" title="Appearance and animations" aria-haspopup="menu" aria-expanded="false" aria-controls="footer-menu">
+        <button class="footer-menu-toggle" id="footer-menu-toggle" type="button" aria-label="Appearance and animations" title="Appearance and animations" aria-haspopup="menu" aria-expanded="false" aria-controls="footer-menu" hidden>
           <span class="more-icon" aria-hidden="true"></span>
         </button>
-        <a class="about-button" href="#about" data-section-target="about" aria-controls="section-view" title="About this website and legal information">About &amp; Legal</a>
+        <a class="about-button" role="link" aria-disabled="true" data-section-target="about" aria-controls="section-view">About &amp; Legal</a>
         <div class="footer-menu" id="footer-menu" role="menu" aria-labelledby="footer-menu-toggle" hidden>
           <button class="theme-toggle" type="button" role="menuitem" tabindex="-1" aria-label="Appearance: Switch color scheme" title="Switch color scheme">
             <span class="theme-icon" aria-hidden="true"></span>

@@ -1,3 +1,4 @@
+const main = document.querySelector('main');
 const cards = [...document.querySelectorAll('.card')];
 const cardGroup = document.querySelector('.cards');
 const portraitCard = document.querySelector('[data-card="portrait"]');
@@ -53,6 +54,9 @@ const experienceWake = {
 const accordions = [...document.querySelectorAll('.experience-roles, .academia-details')];
 const accordionAnimations = new Set();
 const motion = window.portraitMotion;
+if (!document.documentElement.dataset.theme || typeof motion?.enabled !== 'boolean') {
+  throw new Error('The appearance or animation settings could not be initialized.');
+}
 const stackedLayout = window.matchMedia('(max-width: 900px)');
 const compactDetailLayout = window.matchMedia('(max-width: 900px), (max-height: 600px)');
 const cardExpandDuration = 400;
@@ -640,9 +644,7 @@ function initializeNavigation() {
   const key = sectionFromLocation();
   const saved = readNavigationEntry();
   if (saved && saved.key === key) {
-    navigationEntry = saved;
-    renderNavigation(saved, true);
-    return;
+    return renderNavigation(saved, true);
   }
 
   navigationEntry = createNavigationEntry(null, 0);
@@ -652,11 +654,11 @@ function initializeNavigation() {
   if (key) {
     const entry = createNavigationEntry(key, 1, navigationEntry);
     writeNavigationEntry(entry);
-    renderNavigation(entry, true);
+    return renderNavigation(entry, true);
   }
 }
 
-window.addEventListener('popstate', event => {
+function handlePopState(event) {
   closeFooterMenu(footerMenu.contains(document.activeElement));
   rememberNavigation();
   const saved = readNavigationEntry(event.state);
@@ -667,12 +669,31 @@ window.addEventListener('popstate', event => {
     writeNavigationEntry(entry, true);
     renderNavigation(entry);
   }
-});
+}
+
+function populateContactDetails(content) {
+  const link = content.querySelector('[data-email]');
+  if (!link || link.hasAttribute('href')) return;
+
+  const address = content.querySelector('[data-postal-address]');
+  const lines = atob('Q2hyaXN0aWFuIEouIEhlaW56ZXxBZGFsYmVydHN0ci4gNjF8NjA0ODYgRnJhbmtmdXJ0IGFtIE1haW58R2VybWFueQ==').split('|');
+  for (const line of lines) {
+    if (address.hasChildNodes()) address.append(document.createElement('br'));
+    address.append(line);
+  }
+
+  const email = atob('aGV5LmNqQGljbG91ZC5jb20=');
+  link.href = `mailto:${email}`;
+  link.append(email);
+}
 
 function showSection(key) {
   currentSection = key;
   sectionTitle.textContent = sectionHeading(key);
-  for (const content of sectionContents) content.hidden = content.dataset.section !== key;
+  for (const content of sectionContents) {
+    content.hidden = content.dataset.section !== key;
+    if (!content.hidden) populateContactDetails(content);
+  }
   if (key === 'academia') selectAcademiaTab(navigationEntry.academiaTab ?? 0);
   if (key === 'experience') prepareExperienceScale();
   if (key === 'contact') prepareContactChat();
@@ -692,11 +713,16 @@ function showSection(key) {
   }
 }
 
-function finishSection(focusTarget = sectionView) {
+function focusSection() {
+  const target = focusTargets[navigationEntry.focusIndex] ?? sectionView;
+  target.focus({ preventScroll: true });
+}
+
+function finishSection() {
   sectionView.inert = false;
   siteFooter.inert = false;
   view = 'section';
-  focusTarget.focus({ preventScroll: true });
+  if (!main.hasAttribute('inert')) focusSection();
   if (!portraitContent.hidden) portraitContent.classList.add('is-visible');
   if (!elsewhereContent.hidden) {
     elsewhereIntro.getBoundingClientRect();
@@ -741,7 +767,7 @@ async function switchSection(key, entry) {
   updateSectionFade();
   updateExperienceTimeline();
   await fadeSection(0, 1);
-  finishSection(focusTargets[entry.focusIndex] ?? sectionView);
+  finishSection();
 }
 
 async function openSection(card, entry, instant = false) {
@@ -803,7 +829,7 @@ async function openSection(card, entry, instant = false) {
   }
 
   cardGroup.classList.add('is-concealed');
-  finishSection(focusTargets[entry.focusIndex] ?? sectionView);
+  finishSection();
 }
 
 async function closeSection(entry) {
@@ -854,15 +880,10 @@ async function closeSection(entry) {
   if (selectedCard) revealFocusedCard(returnCard);
 }
 
-for (const link of document.querySelectorAll('[data-email-user]')) {
-  const address = `${link.dataset.emailUser}@${link.dataset.emailDomain}`;
-  link.href = `mailto:${address}`;
-  if (link.dataset.emailDisplay !== 'icon') link.append(address);
-}
-
 for (const trigger of document.querySelectorAll('[data-section-target]')) {
   trigger.addEventListener('click', event => {
     if (trigger instanceof HTMLAnchorElement) {
+      if (!trigger.hasAttribute('href')) return;
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
     }
@@ -1186,4 +1207,29 @@ window.addEventListener('pageshow', event => {
   if (event.persisted) updatePortraitLanyard();
 });
 
-initializeNavigation();
+async function initializePortrait() {
+  main.hidden = false;
+  try {
+    await initializeNavigation();
+  } catch (error) {
+    main.hidden = true;
+    document.documentElement.classList.remove('is-section-open');
+    document.documentElement.style.removeProperty('--cards-scroll-offset');
+    siteFooter.inert = false;
+    aboutButton.removeAttribute('aria-current');
+    console.error('Unable to start the portrait.', error);
+    return;
+  }
+
+  window.addEventListener('popstate', handlePopState);
+  aboutButton.href = '#about';
+  aboutButton.removeAttribute('role');
+  aboutButton.removeAttribute('aria-disabled');
+  aboutButton.title = 'About this website and legal information';
+  footerMenuToggle.hidden = false;
+  document.querySelector('.startup-notice').remove();
+  main.removeAttribute('inert');
+  if (view === 'section') focusSection();
+}
+
+initializePortrait();

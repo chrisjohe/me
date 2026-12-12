@@ -120,6 +120,20 @@
   color-scheme: light;
 }
 
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --page-bg: #f7f6f3;
+    --footer-glass: rgb(247 246 243 / 56%);
+    --text-strong: #25231f;
+    --text-body: #484743;
+    --text-muted: #6b6862;
+    --text-inactive: #6c6964;
+    --button-bg: #fff;
+    --button-border: #d2d0ca;
+    color-scheme: light;
+  }
+}
+
 :root[data-theme-preference="dark"] {
   --theme-icon: url("assets/dark_mode_40dp_FFFFFF_FILL0_wght400_GRAD0_opsz40.svg");
 }
@@ -158,12 +172,42 @@ body {
   width: 100%;
 }
 
-main {
+.startup-notice {
+  place-self: center;
+  min-width: 0;
+  padding: var(--page-padding);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.startup-notice h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.startup-notice p {
+  max-width: 42ch;
+  margin: 1rem auto 0;
+  color: var(--text-body);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+main:not([hidden]) {
   position: relative;
   display: grid;
   min-width: 0;
   padding: var(--page-padding);
   place-items: center;
+}
+
+main[inert] {
+  visibility: hidden;
 }
 
 .site-footer {
@@ -355,6 +399,7 @@ main {
   box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
 }
 
+.footer-actions > .footer-menu-toggle[hidden],
 .footer-menu[hidden] {
   display: none;
 }
@@ -394,9 +439,16 @@ main {
   mask: url("assets/more_horiz_40dp_FFFFFF_FILL0_wght400_GRAD0_opsz40.svg") center / contain no-repeat;
 }
 
-.footer-actions :is(button, a):is(:hover, :focus-visible, [aria-current="page"], [aria-expanded="true"]) {
+.footer-actions :is(button, a[href]):is(:hover, :focus-visible, [aria-current="page"], [aria-expanded="true"]) {
   background: var(--button-hover);
   color: var(--text-strong);
+}
+
+.footer-actions > .about-button[aria-disabled="true"] {
+  border-left: 0;
+  border-radius: 7px;
+  color: var(--text-inactive);
+  cursor: default;
 }
 
 .footer-actions :is(button, a):focus-visible {
