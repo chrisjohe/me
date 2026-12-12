@@ -1784,7 +1784,7 @@ a.academia-institution-link:focus-visible {
 
 .card[data-card="academia"] {
   --card-color: #36352f;
-  --card-image: url("photos/academia.jpg");
+  --card-image: url("photos/academia.jpg?v=20261212-academia");
   --image-shade: linear-gradient(to top, rgb(0 0 0 / 55%), transparent 45%);
   --image-position-closed: 38% 45%;
   --image-position-open: 50% 45%;
