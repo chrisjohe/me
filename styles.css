@@ -172,6 +172,18 @@ body {
   width: 100%;
 }
 
+.icon-definitions {
+  position: absolute;
+}
+
+.external-link-arrow {
+  display: inline-block;
+  flex: none;
+  width: 0.7754em;
+  height: 0.7275em;
+  fill: currentColor;
+}
+
 .startup-notice {
   place-self: center;
   min-width: 0;
@@ -1093,7 +1105,7 @@ a.academia-institution-link:focus-visible {
   vertical-align: -0.15em;
 }
 
-.institution-link-arrow {
+.academia-institution-link > .external-link-arrow {
   color: var(--text-accent-muted);
 }
 
@@ -1482,12 +1494,10 @@ a.academia-institution-link:focus-visible {
   text-decoration: none;
 }
 
-.experience-company span,
-.academia-heading-link > .institution-link-arrow {
-  display: inline-block;
+.experience-company > .external-link-arrow,
+.academia-heading-link > .external-link-arrow {
   margin-left: 0.2em;
   color: var(--text-accent-muted);
-  font-family: var(--font-sans);
   font-size: 0.4em;
   vertical-align: middle;
 }

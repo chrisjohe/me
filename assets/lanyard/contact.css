@@ -211,10 +211,8 @@
   line-height: 1.2;
 }
 
-.contact-link-arrow {
-  display: inline-block;
+.contact-link-name > .external-link-arrow {
   color: var(--text-accent-muted);
-  font-family: var(--font-sans);
   font-size: 0.65em;
   vertical-align: middle;
 }
