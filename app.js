@@ -636,6 +636,10 @@ function navigateTo(key, trigger = document.activeElement) {
     if (index > navigationEntry.index) navigationEntries.delete(index);
   }
   const entry = createNavigationEntry(key, navigationEntry.index + 1, navigationEntry);
+  if (key === 'academia' && trigger.dataset.academiaChapter) {
+    const tab = academiaChapters.findIndex(chapter => chapter.id === trigger.dataset.academiaChapter);
+    if (tab !== -1) entry.academiaTab = tab;
+  }
   writeNavigationEntry(entry);
   renderNavigation(entry);
 }
