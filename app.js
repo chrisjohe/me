@@ -33,6 +33,7 @@ const academiaChapters = [...document.querySelectorAll('.academia-chapter')];
 const academiaButtons = [...document.querySelectorAll('[data-academia-target]')];
 const experienceContent = document.querySelector('#experience-content');
 const experienceSidebar = document.querySelector('.experience-sidebar');
+const experienceOverview = experienceSidebar.querySelector('.experience-overview');
 const experienceNav = experienceSidebar.querySelector('nav');
 const experienceEntries = [...document.querySelectorAll('.experience-entry')];
 const experiencePeriods = [...document.querySelectorAll('.experience-period')];
@@ -59,6 +60,7 @@ if (!document.documentElement.dataset.theme || typeof motion?.enabled !== 'boole
 }
 const stackedLayout = window.matchMedia('(max-width: 900px)');
 const compactDetailLayout = window.matchMedia('(max-width: 900px), (max-height: 600px)');
+const scrollingTabs = window.matchMedia('(max-height: 480px)');
 const cardExpandDuration = 400;
 const cardPreviewDuration = 200;
 const curtainDuration = 650;
@@ -454,8 +456,10 @@ function measureExperienceTimeline() {
 function revealExperienceButton(button, behavior = motion.enabled ? 'smooth' : 'instant') {
   if (!button || !compactDetailLayout.matches || experienceContent.hidden || sectionView.hidden) return;
 
+  const focused = document.activeElement;
+  const visibleButton = scrollingTabs.matches && experienceButtons.includes(focused) ? focused : button;
   const bounds = experienceNav.getBoundingClientRect();
-  const target = button.getBoundingClientRect();
+  const target = visibleButton.getBoundingClientRect();
   const before = target.left - bounds.left - 4;
   const after = target.right - bounds.right + 4;
   const distance = before < 0 ? before : after > 0 ? after : 0;
@@ -531,8 +535,12 @@ function updateSectionFade() {
 
   const headerBounds = sectionHeader.getBoundingClientRect();
   sectionView.style.setProperty('--section-header-height', `${headerBounds.height}px`);
-  const menu = currentSection === 'academia' ? academiaTabs
-    : currentSection === 'experience' && compactDetailLayout.matches ? experienceSidebar : null;
+  let menu = null;
+  if (currentSection === 'academia' && !scrollingTabs.matches) {
+    menu = academiaTabs;
+  } else if (currentSection === 'experience' && compactDetailLayout.matches) {
+    menu = scrollingTabs.matches ? experienceOverview : experienceSidebar;
+  }
   const menuHeight = menu
     ? Math.max(0, Math.ceil(menu.getBoundingClientRect().bottom - headerBounds.bottom))
     : 0;
@@ -902,6 +910,7 @@ const sectionMenuResize = new ResizeObserver(scheduleSectionUpdate);
 sectionMenuResize.observe(sectionHeader);
 sectionMenuResize.observe(academiaTabs);
 sectionMenuResize.observe(experienceSidebar);
+sectionMenuResize.observe(experienceOverview);
 sectionMenuResize.observe(sectionScroll);
 
 experienceTrack.addEventListener('pointerdown', event => {
@@ -1017,6 +1026,15 @@ for (const [index, details] of accordions.entries()) {
     summary.setAttribute('aria-expanded', String(expanded));
   });
 }
+
+function revealTabRow() {
+  if (scrollingTabs.matches && inputMode === 'keyboard' && sectionScroll.scrollTop > 0) {
+    sectionScroll.scrollTo({ top: 0, behavior: 'instant' });
+  }
+}
+
+academiaTabs.addEventListener('focusin', revealTabRow);
+experienceNav.addEventListener('focusin', revealTabRow);
 
 for (const [index, button] of academiaButtons.entries()) {
   const activate = targetIndex => {

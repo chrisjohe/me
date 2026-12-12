@@ -1248,9 +1248,18 @@ a.academia-institution-link:focus-visible {
 .experience-sidebar {
   position: sticky;
   top: calc(var(--section-header-height) + var(--experience-top));
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 24px;
+}
+
+.experience-overview {
+  display: contents;
 }
 
 .experience-dates {
+  grid-column: 1 / -1;
   display: grid;
   margin-bottom: 32px;
 }
@@ -1281,13 +1290,6 @@ a.academia-institution-link:focus-visible {
   color: var(--text-accent-muted);
   font-size: clamp(1.5rem, 2.5vw, 2rem);
   line-height: 1.2;
-}
-
-.experience-navigation {
-  display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
-  align-items: start;
-  gap: 24px;
 }
 
 .experience-scale {
@@ -2058,15 +2060,21 @@ a.academia-institution-link:focus-visible {
 
   .experience-sidebar {
     z-index: 2;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: 12px 24px;
-    padding: 12px 0;
+    display: block;
+    padding-bottom: 12px;
     background: var(--section-menu-bg, var(--page-bg));
   }
 
+  .experience-overview {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+    padding: 12px 0;
+  }
+
   .experience-dates {
+    grid-column: auto;
     margin: 0;
   }
 
@@ -2077,10 +2085,6 @@ a.academia-institution-link:focus-visible {
   .experience-until {
     margin-top: 4px;
     font-size: 1rem;
-  }
-
-  .experience-navigation {
-    display: contents;
   }
 
   .experience-scale {
@@ -2139,7 +2143,6 @@ a.academia-institution-link:focus-visible {
   }
 
   .experience-sidebar nav {
-    grid-column: 1 / -1;
     min-width: 0;
     margin: 0 -4px;
     padding: 8px 4px;
@@ -2193,6 +2196,35 @@ a.academia-institution-link:focus-visible {
 
   .experience-entry h2 {
     font-size: clamp(2.5rem, 8vw, 3.5rem);
+  }
+}
+
+@media (max-height: 480px) {
+  .section-scroll:has(> .academia-content:not([hidden]), > .experience-content:not([hidden])) {
+    --fixed-top: calc(var(--section-header-height) + var(--header-menu-height, 0px));
+    --focus-padding-limit: max(0px, (100dvh - var(--fixed-top) - var(--footer-height) - 44px) / 2);
+    scroll-padding-top: calc(var(--fixed-top) + min(var(--header-fade-height) + 8px, var(--focus-padding-limit)));
+    scroll-padding-bottom: calc(var(--footer-height) + min(var(--footer-fade-height), var(--focus-padding-limit)));
+  }
+
+  .academia-tabs {
+    position: static;
+    z-index: auto;
+  }
+
+  .experience-sidebar {
+    display: contents;
+  }
+
+  .experience-overview {
+    position: sticky;
+    z-index: 2;
+    top: var(--section-header-height);
+    background: var(--section-menu-bg, var(--page-bg));
+  }
+
+  .experience-entries {
+    margin-top: 44px;
   }
 }
 
